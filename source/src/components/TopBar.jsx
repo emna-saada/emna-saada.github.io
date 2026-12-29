@@ -15,6 +15,7 @@ export default function TopBar() {
         trigger: `#${id}`,
         start: 'top 45%',
         end: 'bottom 45%',
+        refreshPriority: -1,
         onToggle: self => self.isActive && setActive(id)
       })
     );

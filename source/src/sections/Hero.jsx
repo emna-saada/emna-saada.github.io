@@ -41,7 +41,7 @@ export default function Hero({ ready }) {
         <i />
       </div>
       <div className="hero__particles" aria-hidden>
-        <Particles particleCount={140} particleSpread={12} speed={0.06} particleColors={['#3a3fe0', '#ff4f7b', '#ffb020', '#19d3c5']} particleBaseSize={70} alphaParticles lightMode glow={0.2} moveParticlesOnHover particleHoverFactor={0.6} clickBurst={false} intro={false} />
+        <Particles particleCount={140} particleSpread={12} speed={0.06} particleColors={['#2251ff', '#ff4f7b', '#ffb020', '#19d3c5']} particleBaseSize={70} alphaParticles lightMode glow={0.2} moveParticlesOnHover particleHoverFactor={0.6} clickBurst={false} intro={false} />
       </div>
 
       <div className="hero__copy">

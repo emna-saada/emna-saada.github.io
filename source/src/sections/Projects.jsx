@@ -1,9 +1,9 @@
 import { useDeepDive } from '../components/DeepDive.jsx';
 import { Chips, Pipeline, SectionHead, useReveal } from '../components/ui.jsx';
-import { DelftCloud, GeoTerminal, IchkeulViz } from '../components/Visuals.jsx';
+import { DelftCloud, FloodViz, GeoTerminal, IchkeulViz } from '../components/Visuals.jsx';
 import { projects } from '../data.js';
 
-const VIS = { ichkeul: IchkeulViz, delft: DelftCloud, georag: GeoTerminal };
+const VIS = { ichkeul: IchkeulViz, delft: DelftCloud, georag: GeoTerminal, flood: FloodViz };
 
 function Feature({ p, flip }) {
   const { open } = useDeepDive();
@@ -24,6 +24,11 @@ function Feature({ p, flip }) {
         <p className="feature__sub serif" data-reveal>
           {p.subtitle}
         </p>
+        {p.team && (
+          <p className="feature__team" data-reveal>
+            {p.team}
+          </p>
+        )}
         <div className="feature__cols" data-reveal>
           <div>
             <span className="label">The challenge</span>
@@ -71,8 +76,8 @@ export default function Projects() {
         <SectionHead
           eyebrow="Featured projects · chapter 04"
           title="Then I zoomed out:"
-          accent="orbit, cities, agents."
-          intro="Three personal projects with one habit: validate against an independent reference before believing a number."
+          accent="orbit, cities, agents, floods."
+          intro="Four projects with one habit: validate against an independent reference before believing a number."
         />
         {projects.slice(1).map((p, i) => (
           <Feature p={p} key={p.id} flip={i % 2 === 1} />

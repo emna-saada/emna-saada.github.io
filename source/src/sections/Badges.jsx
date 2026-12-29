@@ -15,20 +15,16 @@ function Badge({ b, i }) {
   useEffect(() => {
     const node = el.current;
     if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
-    const rx = gsap.quickTo(node, 'rotationX', { duration: 0.5, ease: 'power3' });
-    const ry = gsap.quickTo(node, 'rotationY', { duration: 0.5, ease: 'power3' });
     const move = e => {
       const r = node.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      ry(px * 16);
-      rx(-py * 16);
       node.style.setProperty('--mx', `${(px + 0.5) * 100}%`);
       node.style.setProperty('--my', `${(py + 0.5) * 100}%`);
     };
     const leave = () => {
-      rx(0);
-      ry(0);
+      node.style.setProperty('--mx', '50%');
+      node.style.setProperty('--my', '-40%');
     };
     node.addEventListener('pointermove', move);
     node.addEventListener('pointerleave', leave);
@@ -61,13 +57,12 @@ export default function Badges() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       gsap.from('.badge', {
-        rotationY: -80,
-        y: 40,
-        opacity: 0,
-        transformOrigin: '0% 50%',
-        duration: 0.9,
-        ease: 'back.out(1.4)',
+        clipPath: 'inset(100% 0% 0% 0% round 22px)',
+        y: 24,
+        duration: 0.8,
+        ease: 'expo.out',
         stagger: 0.08,
         scrollTrigger: { trigger: grid.current, start: 'top 80%', once: true }
       });

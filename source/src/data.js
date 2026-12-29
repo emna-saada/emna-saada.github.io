@@ -1,4 +1,4 @@
-// All facts come from Emna's CV (Nov 2026) and the delft-energy-twin README.
+// All facts come from Emna's CV (Nov 2026) and the READMEs of her GitHub repositories (Dec 2026).
 // Reference "role": used = cited / used in the work; background = further reading for the topic.
 
 export const links = {
@@ -251,6 +251,42 @@ export const projects = [
       ]
     }
   }
+  ,{
+    id: 'flood',
+    num: '05',
+    kicker: 'Team project · GIS × hydraulics · 2026',
+    title: 'Flood Mapping of Jendouba',
+    subtitle: 'The Medjerda floodplain, simulated cell by cell',
+    challenge:
+      'The Medjerda valley between Bou Salem and Ghardimaou floods badly. Where does the water go at a 4,500 m³/s peak, and what does it reach?',
+    solution:
+      'Cleaned and reprojected the raw layers in QGIS, mapped the HEC-RAS 2D results, weighted hazard factors with AHP and served it all on a 2D map and a 3D globe backed by PostgreSQL.',
+    pipeline: ['Raw layers', 'QGIS / ArcGIS', 'EPSG:22332 → 4326', 'HEC-RAS 2D', 'Depth rasters', 'AHP + exposure', 'Leaflet · Cesium'],
+    stack: ['QGIS', 'ArcGIS', 'HEC-RAS 7', 'Flask', 'PostgreSQL', 'Leaflet', 'CesiumJS'],
+    team: 'Team of five, supervised by Prof. Ahmed Ezzine · my part: GIS processing, thematic mapping, results and report',
+    results: [
+      { v: '178,902', l: 'mesh cells at 100 m' },
+      { v: '4,500 m³/s', l: 'design peak, hour 10' },
+      { v: '22.4 km²', l: 'flooded at the peak' },
+      { v: '76%', l: 'of it deeper than 1 m' }
+    ],
+    deep: {
+      how: [
+        'My part with two teammates: cleaning and reprojecting the course data (DEM, land cover, lithology, hydrography, localities, dams) from Carthage / UTM 32N to WGS 84 in QGIS, then thematic mapping and the results and report.',
+        'A teammate built the HEC-RAS 7.0.2 model: a 100 m 2D mesh of 178,902 cells, an upstream flow hydrograph peaking at 4,500 m³/s and a normal-depth exit, solved in 2D unsteady mode.',
+        'From the maximum-depth raster: 22.38 km² flooded, 89% of it deeper than 0.5 m, 76% deeper than 1 m and 54% deeper than 2 m, crossed with land cover, lithology, settlements and dams.',
+        'The platform (Flask, PostgreSQL, Leaflet 2D, CesiumJS 3D) lets you click any cell to read its depth, and replays the flood as a stage-based reconstruction of the maximum depth.'
+      ],
+      links: [{ label: 'Code on GitHub', href: 'https://github.com/emna-saada/FloodMapping', kind: 'code' }],
+      refs: [
+        { t: 'HEC-RAS (US Army Corps of Engineers)', href: 'https://www.hec.usace.army.mil/software/hec-ras/', role: 'used' },
+        { t: 'Saaty (1980). The Analytic Hierarchy Process', href: 'https://en.wikipedia.org/wiki/Analytic_hierarchy_process', role: 'used' },
+        { t: 'QGIS', href: 'https://qgis.org', role: 'used' },
+        { t: 'Leaflet', href: 'https://leafletjs.com', role: 'used' },
+        { t: 'CesiumJS', href: 'https://cesium.com/platform/cesiumjs/', role: 'used' }
+      ]
+    }
+  }
 ];
 
 export const moreProjects = [
@@ -277,11 +313,14 @@ export const moreProjects = [
     cat: 'ai',
     tag: 'Capstone · MSE × Efrei · 17/20',
     title: 'Federated learning at the edge',
-    text: 'Co-supervised by Dr. Faten Chakchouk (Efrei Research Lab, Paris). Raised global accuracy from 49.0% to 80.1% (macro-F1 72.9%) across distributed edge clients, without centralising their data.',
-    bullets: ['49.0% → 80.1% accuracy', 'Graded 17/20'],
-    stack: 'Academic project · 2025 – 2026',
-    links: [],
-    refs: [{ t: 'McMahan et al. (2017), FedAvg (background)', href: 'https://arxiv.org/abs/1602.05629' }]
+    text: 'Bird species on 5 cameras that never share their footage. A metadata adapter (place and month) plus a personal head per client lifted the global model from 49.0% (local-only) to 80.1%, macro-F1 72.9%. With Souha Hamdani, co-supervised by Efrei Paris.',
+    bullets: ['49.0% → 80.1% global accuracy', 'Graded 17/20'],
+    stack: 'PyTorch · EfficientNet-B0 · FedAvg · 2025 – 2026',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/Capstone-BirdSat' }],
+    refs: [
+      { t: 'McMahan et al. (2017), FedAvg', href: 'https://arxiv.org/abs/1602.05629' },
+      { t: 'Sastry et al. (2024). BirdSAT, WACV', href: 'https://scholar.google.com/scholar?q=BirdSAT+Cross-View+Contrastive+Masked+Autoencoders' }
+    ]
   },
   {
     id: 'pwn',
@@ -321,11 +360,58 @@ export const moreProjects = [
     cat: 'cv',
     tag: 'Evaluation study',
     title: 'Four CNNs, one honest test',
-    text: 'Compared four CNN backbones with stratified 5-fold cross-validation, then caught my own crop-level leakage and rebuilt the study with video-grouped folds.',
-    bullets: ['Leakage audit', 'Paired statistical tests'],
-    stack: 'PyTorch · scikit-learn · statsmodels-style tests',
-    links: [{ label: 'Code', href: 'https://github.com/emna-saada/wetlandbirds-internship' }],
+    text: 'An independent benchmark of the dataset: four frozen CNNs with 5-fold CV and McNemar tests. The top three are a statistical tie (DenseNet121 91.9%, MobileNetV2 91.7%, EfficientNet-B0 90.3%), and a fresh sample flipped the ranking.',
+    bullets: ['95% confidence intervals', 'Holm-Bonferroni corrected tests'],
+    stack: 'PyTorch · Faster R-CNN · scikit-learn · pytest',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/wetlandbirds-benchmark' }],
     refs: [{ t: 'Data leakage in ML', href: 'https://en.wikipedia.org/wiki/Leakage_(machine_learning)' }]
+  },
+  {
+    id: 'mobileplan',
+    cat: 'data',
+    tag: 'Capstone · 2024 – 2025',
+    title: 'Mobile plan recommender',
+    text: 'Survey answers from 5,112 people in Tunisia grouped into 4 profiles with K-Means, a tuned XGBoost explained with SHAP, Power BI dashboards and a web form that returns a profile and an offer.',
+    bullets: ['4 customer profiles', 'Power BI + web form'],
+    stack: 'Python · K-Means · XGBoost · SHAP · Power BI',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/Capstone-MobilePlanRecommendation' }],
+    refs: [
+      { t: 'scikit-learn K-Means', href: 'https://scikit-learn.org/stable/modules/clustering.html#k-means' },
+      { t: 'SHAP', href: 'https://shap.readthedocs.io' }
+    ]
+  },
+  {
+    id: 'telematics',
+    cat: 'web',
+    tag: 'Stochastic processes',
+    title: 'Telematics server simulator',
+    text: 'A loss system with N channels and no queue: calls arrive at random, and the dashboard shows blocking probability, channel use and convergence as you move the sliders.',
+    bullets: ['Live scenario controls', 'Blocking vs traffic intensity'],
+    stack: 'JavaScript · Chart.js',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/Multi-Channel-Telematics-Server' }],
+    refs: [{ t: 'Erlang B formula', href: 'https://en.wikipedia.org/wiki/Erlang_(unit)#Erlang_B_formula' }]
+  },
+  {
+    id: 'sabkha',
+    cat: 'web',
+    tag: 'UI / UX prototype',
+    title: 'Sebkha Watch',
+    text: 'A map-first platform to watch Tunisian sabkhats: status pins, a citizen report form and an alerts dashboard for researchers, volunteers and municipalities.',
+    bullets: ['Map-first design', 'Citizen reporting'],
+    stack: 'HTML · CSS · JavaScript',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/SabkhaWatch' }],
+    refs: [{ t: 'Ramsar sites of Tunisia', href: 'https://rsis.ramsar.org' }]
+  },
+  {
+    id: 'press',
+    cat: 'web',
+    tag: 'MSE Press Club',
+    title: 'Sponsorship site',
+    text: 'A one-page animated proposal from the MSE Press Club inviting a venue to sponsor the club’s first podcast season, with counters, a run-of-show and a gallery.',
+    bullets: ['No build step', 'Animated one-pager'],
+    stack: 'HTML · CSS · JavaScript',
+    links: [{ label: 'Code', href: 'https://github.com/emna-saada/sponsorship' }],
+    refs: []
   }
 ];
 
@@ -334,7 +420,8 @@ export const filters = [
   { id: 'cv', label: 'Computer vision' },
   { id: 'eo', label: 'Earth observation' },
   { id: 'data', label: 'Data & climate' },
-  { id: 'ai', label: 'Distributed AI' }
+  { id: 'ai', label: 'Distributed AI' },
+  { id: 'web', label: 'Web & dashboards' }
 ];
 
 export const experience = [
@@ -427,6 +514,7 @@ export const achievements = {
   leak: { t: 'Boss defeated: data leakage', d: 'Video-grouped split engaged' },
   orbit: { t: 'Ten years from orbit', d: '20 seasonal composites scanned' },
   city: { t: '442 million points tamed', d: 'Delft rebuilt in 3D' },
+  flood: { t: 'Peak flow reached', d: '4,500 m³/s through the Medjerda' },
   curious: { t: 'Curious mind', d: 'You opened a deep dive' },
   journey: { t: 'The tour begins', d: 'From high school clubs to research labs' },
   badges: { t: 'Badge collector', d: '8 certificates on the wall' },
@@ -440,13 +528,13 @@ export const achievements = {
 export const meters = [
   { key: 'social', label: 'Social', color: '#ff4f7b' },
   { key: 'lang', label: 'Languages', color: '#ffb020' },
-  { key: 'lead', label: 'Leadership', color: '#3a3fe0' },
+  { key: 'lead', label: 'Leadership', color: '#2251ff' },
   { key: 'tech', label: 'Tech & research', color: '#19d3c5' }
 ];
 
 export const phases = {
   school: { label: 'High school', sub: 'Finding my voice', color: '#ffb020' },
-  uni: { label: 'University', sub: 'Building teams', color: '#3a3fe0' },
+  uni: { label: 'University', sub: 'Building teams', color: '#2251ff' },
   global: { label: 'Going global', sub: 'Skills without borders', color: '#ff4f7b' },
   research: { label: 'Research', sub: 'Asking real questions', color: '#19d3c5' }
 };

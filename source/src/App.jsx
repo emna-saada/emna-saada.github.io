@@ -12,6 +12,7 @@ import Hero from './sections/Hero.jsx';
 import Journey from './sections/Journey.jsx';
 import Badges from './sections/Badges.jsx';
 import Cursor from './components/Cursor.jsx';
+import Chapters from './components/Chapters.jsx';
 import Build from './sections/Build.jsx';
 import Quest from './sections/Quest.jsx';
 import Projects from './sections/Projects.jsx';
@@ -73,6 +74,7 @@ export default function App() {
           </main>
           <Contact />
           <DeepDive />
+          <Chapters />
           <Cursor />
         </ClickSpark>
       </DeepDiveProvider>

@@ -122,7 +122,7 @@ export default function DetectionScene({ auto = false, running: runningProp, com
         return (
           <g className="det" key={b.id} opacity="0">
             <rect x={x} y={y} width={w} height={h} fill="none" stroke="#19d3c5" strokeWidth="3" rx="3" />
-            <rect x={x - 1.5} y={y - 24} width={tag.length * 8.6 + 14} height="24" fill="#12153a" rx="3" />
+            <rect x={x - 1.5} y={y - 24} width={tag.length * 8.6 + 14} height="24" fill="#0a1631" rx="3" />
             <text x={x + 6} y={y - 7} fill="#19d3c5" fontFamily="JetBrains Mono, monospace" fontSize="14">
               {tag}
             </text>

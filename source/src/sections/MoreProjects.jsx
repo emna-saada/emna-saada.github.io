@@ -11,7 +11,8 @@ const ICONS = {
   cv: <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0" />,
   eo: <path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />,
   data: <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />,
-  ai: <path d="M12 5a2 2 0 1 0 0 .1M5 19a2 2 0 1 0 0 .1M19 19a2 2 0 1 0 0 .1M12 7v4M12 11l-6 6M12 11l6 6" />
+  ai: <path d="M12 5a2 2 0 1 0 0 .1M5 19a2 2 0 1 0 0 .1M19 19a2 2 0 1 0 0 .1M12 7v4M12 11l-6 6M12 11l6 6" />,
+  web: <path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01M8 13l-2 2l2 2M16 13l2 2l-2 2" />
 };
 
 export default function MoreProjects() {

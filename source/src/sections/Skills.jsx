@@ -78,7 +78,7 @@ export default function Skills() {
         <div className="skills__grid">
           {skills.map(g => (
             <div data-reveal key={g.group}>
-              <SpotlightCard className="scard" spotlightColor="rgba(58, 63, 224, 0.16)" theme="paper">
+              <SpotlightCard className="scard" spotlightColor="rgba(34, 81, 255, 0.16)" theme="paper">
                 <h4>{g.group}</h4>
                 <div className="chips">
                   {g.items.map(s => (

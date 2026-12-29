@@ -296,3 +296,125 @@ export function GeoTerminal() {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Jendouba: the real HEC-RAS design hydrograph floods a valley section */
+/* ------------------------------------------------------------------ */
+const HYDRO = [100, 150, 250, 450, 750, 1200, 1800, 2400, 3100, 3800, 4500, 4400, 4100, 3700, 3200, 2700, 2200, 1800, 1400, 1100, 850, 650, 500, 400, 320, 250, 200, 160, 130, 110, 100];
+const DEPTH = [
+  { l: '> 0.5 m', v: 0.889 },
+  { l: '> 1 m', v: 0.759 },
+  { l: '> 2 m', v: 0.542 }
+];
+// valley floor profile (schematic): x 0..400, y down
+const fy = x => 206 - 132 * Math.pow(Math.abs((x - 205) / 205), 1.5) + 6 * Math.sin(x / 23);
+const FLOOR = Array.from({ length: 41 }, (_, k) => `${k ? 'L' : 'M'}${k * 10} ${fy(k * 10).toFixed(1)}`).join(' ');
+const HOUSES = [52, 92, 126, 288, 322, 352];
+const hx = h => 20 + (h / 30) * 360;
+const hy = q => 150 - (q / 4800) * 98;
+const HPATH = HYDRO.map((q, h) => `${h ? 'L' : 'M'}${hx(h).toFixed(1)} ${hy(q).toFixed(1)}`).join(' ');
+
+export function FloodViz() {
+  const [h, setH] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const root = useRef(null);
+  const tween = useRef(null);
+  const { unlock } = useGame();
+  const fh = Math.floor(h);
+  const q = HYDRO[fh] + (HYDRO[Math.min(30, fh + 1)] - HYDRO[fh]) * (h - fh);
+  const level = 212 - Math.sqrt(q / 4500) * 118; // stage rises with discharge (schematic)
+
+  useEffect(() => {
+    if (fh === 10) unlock('flood');
+  }, [fh, unlock]);
+
+  const play = () => {
+    tween.current?.kill();
+    const o = { v: 0 };
+    setPlaying(true);
+    tween.current = gsap.to(o, { v: 30, duration: 7, ease: 'none', onUpdate: () => setH(o.v), onComplete: () => setPlaying(false) });
+  };
+  useEffect(() => () => tween.current?.kill(), []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setH(10);
+      return;
+    }
+    const st = ScrollTrigger.create({ trigger: root.current, start: 'top 65%', once: true, onEnter: play });
+    return () => st.kill();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div className="viz viz--flood" ref={root}>
+      <div className="viz__screen viz__screen--flood">
+        <svg viewBox="0 0 400 370" role="img" aria-label={`Hour ${fh}: discharge ${Math.round(q)} cubic metres per second`}>
+          <defs>
+            <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#3fd7ff" />
+              <stop offset="1" stopColor="#2251ff" />
+            </linearGradient>
+            <clipPath id="fvalley">
+              <path d={`${FLOOR} L400 0 L0 0Z`} />
+            </clipPath>
+          </defs>
+          {/* hydrograph */}
+          <g className="flood__hydro">
+            {[0, 1500, 3000, 4500].map(v => (
+              <g key={v}>
+                <line x1="20" x2="380" y1={hy(v)} y2={hy(v)} stroke="rgba(255,255,255,.12)" />
+                <text x="378" textAnchor="end" y={hy(v) - 3} fontSize="8" fill="rgba(238,244,255,.55)" fontFamily="JetBrains Mono, monospace">
+                  {v.toLocaleString('en')}
+                </text>
+              </g>
+            ))}
+            <path d={HPATH} fill="none" stroke="rgba(238,244,255,.25)" strokeWidth="2" />
+            <path d={HPATH} fill="none" stroke="#ffb020" strokeWidth="2.5" pathLength="30" strokeDasharray="30" strokeDashoffset={30 - h} />
+            <circle cx={hx(h)} cy={hy(q)} r="5" fill="#ff4f7b" stroke="#fff" strokeWidth="1.5" />
+          </g>
+          {/* valley section */}
+          <g transform="translate(0 150)">
+            <rect x="0" y={level} width="400" height={220 - level} fill="url(#fw)" opacity="0.85" clipPath="url(#fvalley)" />
+            <path d={`${FLOOR} L400 220 L0 220Z`} fill="#c99b62" />
+            <path d={FLOOR} fill="none" stroke="#7ea36b" strokeWidth="5" strokeLinecap="round" />
+            {HOUSES.map(x => {
+              const y = fy(x);
+              const wet = level < y - 2;
+              return (
+                <g key={x} transform={`translate(${x} ${y - 11})`}>
+                  <path d="M-7 4 L0 -3 L7 4 V11 H-7Z" fill={wet ? '#ff4f7b' : '#fff8ee'} stroke="#101a33" strokeWidth="1" style={{ transition: 'fill .3s' }} />
+                </g>
+              );
+            })}
+
+          </g>
+        </svg>
+        <div className="viz__hud viz__hud--light">
+          <span>
+            Hour <b>{String(fh).padStart(2, '0')}</b>/30
+          </span>
+          <span className={`pill ${fh === 10 ? 'pill--coral' : 'pill--teal'}`}>{fh === 10 ? 'peak' : fh < 10 ? 'rising' : 'falling'}</span>
+        </div>
+        <div className="viz__readout viz__readout--dark">
+          <b>{Math.round(q).toLocaleString('en')}</b> m³/s through the Medjerda
+        </div>
+      </div>
+      <div className="viz__controls">
+        <button className="btn btn--small btn--ink" onClick={play} disabled={playing}>
+          {playing ? 'Flooding…' : '▶ Replay the flood'}
+        </button>
+        <input type="range" min="0" max="30" step="0.1" value={h} onChange={e => setH(+e.target.value)} aria-label="Hour of the design flood" />
+      </div>
+      <div className="viz__models">
+        {DEPTH.map(m => (
+          <div key={m.l}>
+            <span>{m.l} deep</span>
+            <i style={{ width: `${m.v * 100}%` }} />
+            <b>{Math.round(m.v * 100)}%</b>
+          </div>
+        ))}
+        <small>share of the flooded area · real HEC-RAS hydrograph, schematic valley</small>
+      </div>
+    </div>
+  );
+}

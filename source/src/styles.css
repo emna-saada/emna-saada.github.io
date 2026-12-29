@@ -1,26 +1,26 @@
 /* ==========================================================================
    Emna Saada · portfolio
-   Palette: wetland at dusk. Cream reed-paper, deep lagoon teal,
-   flamingo coral and reed gold; lagoon cyan as the accent on dark.
+   Palette v3: Mediterranean pop. Warm paper, cobalt, harbour navy,
+   lagoon turquoise, flamingo coral and sun yellow. No violet.
    ========================================================================== */
 :root {
   --paper: #fffaf3;
   --paper-2: #fff0de;
   --card: #ffffff;
-  --ink: #14193a;
+  --ink: #101a33;
   --ink-soft: #4a5175;
   --ink-mute: #7a80a0;
-  --teal: #3a3fe0;
-  --teal-deep: #12153a;
-  --teal-night: #0b0d26;
+  --teal: #2251ff;
+  --teal-deep: #0a1631;
+  --teal-night: #060f24;
   --lagoon: #19d3c5;
   --coral: #ff4f7b;
   --gold: #ffb020;
   --sand: #ffe9cc;
-  --line: rgba(20, 25, 58, 0.14);
-  --line-dark: rgba(220, 224, 255, 0.14);
-  --on-dark: #eef0ff;
-  --on-dark-mute: #a6abd8;
+  --line: rgba(16, 26, 51, 0.14);
+  --line-dark: rgba(214, 228, 255, 0.14);
+  --on-dark: #eef4ff;
+  --on-dark-mute: #a3b3d6;
 
   --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --f-serif: 'Instrument Serif', Georgia, serif;
@@ -701,7 +701,7 @@ main,
   display: block;
 }
 .hero__word:first-child span {
-  background: linear-gradient(100deg, #3a3fe0 0%, #7b3fe4 30%, #ff4f7b 60%, #ffb020 85%, #3a3fe0 100%);
+  background: linear-gradient(100deg, #2251ff 0%, #12c9b8 30%, #ff4f7b 60%, #ffb020 85%, #2251ff 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -806,7 +806,7 @@ main,
   inset: 12% 10% 6% 6%;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 40px 80px -30px rgba(18, 21, 58, 0.55), inset 0 0 0 6px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 40px 80px -30px rgba(10, 22, 49, 0.55), inset 0 0 0 6px rgba(255, 255, 255, 0.6);
   clip-path: circle(50% at 50% 50%);
   background: var(--teal-deep);
 }
@@ -840,7 +840,7 @@ main,
   font-family: var(--f-serif);
   font-size: 30px;
   border: 4px solid var(--paper);
-  box-shadow: 0 12px 30px -12px rgba(18, 21, 58, 0.6);
+  box-shadow: 0 12px 30px -12px rgba(10, 22, 49, 0.6);
 }
 .hero__badge span {
   font-family: var(--f-mono);
@@ -857,7 +857,7 @@ main,
   padding: 9px 14px;
   border-radius: 999px;
   background: var(--card);
-  box-shadow: 0 10px 30px -14px rgba(18, 21, 58, 0.45);
+  box-shadow: 0 10px 30px -14px rgba(10, 22, 49, 0.45);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1085,7 +1085,7 @@ main,
   overflow: hidden;
   background: var(--teal-deep);
   color: var(--on-dark);
-  box-shadow: 0 40px 80px -40px rgba(18, 21, 58, 0.6);
+  box-shadow: 0 40px 80px -40px rgba(10, 22, 49, 0.6);
   display: flex;
   flex-direction: column;
   will-change: transform;
@@ -1369,7 +1369,7 @@ main,
   top: 12px;
   font-family: var(--f-mono);
   font-size: 10.5px;
-  color: rgba(18, 21, 58, 0.75);
+  color: rgba(10, 22, 49, 0.75);
   background: rgba(255, 255, 255, 0.7);
   padding: 3px 8px;
   border-radius: 4px;
@@ -1834,13 +1834,13 @@ main,
   overflow: hidden;
   background: var(--sand);
   border: 1px solid var(--line);
-  box-shadow: 0 40px 70px -40px rgba(18, 21, 58, 0.45);
+  box-shadow: 0 40px 70px -40px rgba(10, 22, 49, 0.45);
 }
 .viz__screen svg {
   width: 100%;
 }
 .viz__screen--dark {
-  background: radial-gradient(circle at 50% 40%, #20256a, #0a0c22);
+  background: radial-gradient(circle at 50% 40%, #123a7a, #060f24);
   aspect-ratio: 4 / 3;
 }
 .viz__screen canvas {
@@ -1906,7 +1906,7 @@ main,
   margin-right: 4px;
 }
 .viz__readout--dark {
-  background: rgba(10, 12, 34, 0.85);
+  background: rgba(6, 15, 36, 0.85);
   color: var(--on-dark);
   animation: rise 0.5s ease;
 }
@@ -2216,7 +2216,7 @@ main,
 .method__list li.is-on {
   background: var(--card);
   opacity: 1;
-  box-shadow: 0 10px 24px -16px rgba(18, 21, 58, 0.35);
+  box-shadow: 0 10px 24px -16px rgba(10, 22, 49, 0.35);
 }
 .method__list span {
   font-family: var(--f-serif);
@@ -2450,7 +2450,7 @@ main,
 .dive__veil {
   position: absolute;
   inset: 0;
-  background: rgba(11, 13, 38, 0.55);
+  background: rgba(6, 15, 36, 0.55);
   backdrop-filter: blur(4px);
 }
 .dive__panel {
@@ -2832,15 +2832,15 @@ main,
    ========================================================================== */
 :root {
   --orange: #ff7a3d;
-  --violet: #7b3fe4;
-  --grad-sunset: linear-gradient(100deg, var(--gold), var(--orange) 35%, var(--coral) 65%, var(--violet));
+  --lagoon2: #12c9b8;
+  --grad-sunset: linear-gradient(100deg, var(--gold), var(--orange) 35%, var(--coral) 65%, var(--lagoon2));
 }
 body {
   background: var(--paper);
 }
 .btn--ink {
-  background: linear-gradient(100deg, var(--teal), var(--violet));
-  box-shadow: 0 10px 24px -12px rgba(58, 63, 224, 0.7);
+  background: linear-gradient(100deg, var(--teal), var(--lagoon2));
+  box-shadow: 0 10px 24px -12px rgba(34, 81, 255, 0.7);
 }
 .btn--ink:hover {
   background: linear-gradient(100deg, var(--coral), var(--orange));
@@ -2863,11 +2863,11 @@ body {
   background-clip: text;
 }
 .dark {
-  background: radial-gradient(1200px 600px at 85% 0%, rgba(123, 63, 228, 0.35), transparent 60%),
+  background: radial-gradient(1200px 600px at 85% 0%, rgba(18, 201, 184, 0.35), transparent 60%),
     radial-gradient(900px 500px at 0% 100%, rgba(255, 79, 123, 0.18), transparent 60%), var(--teal-deep);
 }
 .rail__text--status {
-  background: linear-gradient(180deg, var(--teal), var(--violet));
+  background: linear-gradient(180deg, var(--teal), var(--lagoon2));
 }
 
 /* Hero colour mesh */
@@ -3039,7 +3039,7 @@ body {
   border-radius: 18px;
   background: var(--teal-deep);
   color: var(--on-dark);
-  box-shadow: 0 20px 40px -24px rgba(18, 21, 58, 0.6);
+  box-shadow: 0 20px 40px -24px rgba(10, 22, 49, 0.6);
 }
 .meter__label {
   display: flex;
@@ -3119,12 +3119,12 @@ body {
   vector-effect: non-scaling-stroke;
 }
 .road--base {
-  stroke: rgba(20, 25, 58, 0.08);
+  stroke: rgba(16, 26, 51, 0.08);
   stroke-width: 26;
   stroke-linecap: round;
 }
 .road--lane {
-  stroke: rgba(20, 25, 58, 0.22);
+  stroke: rgba(16, 26, 51, 0.22);
   stroke-width: 2;
   stroke-dasharray: 10 12;
 }
@@ -3152,7 +3152,7 @@ body {
   margin: -9px 0 0 -9px;
   border-radius: 50%;
   background: var(--paper);
-  border: 3px solid rgba(20, 25, 58, 0.25);
+  border: 3px solid rgba(16, 26, 51, 0.25);
   transition: all 0.4s;
   z-index: 2;
 }
@@ -3175,7 +3175,7 @@ body {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 50px -30px rgba(18, 21, 58, 0.45);
+  box-shadow: 0 24px 50px -30px rgba(10, 22, 49, 0.45);
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s, opacity 0.5s, border-color 0.5s;
   opacity: 0.55;
   transform: scale(0.94);
@@ -3302,12 +3302,12 @@ body {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--teal), var(--violet));
+  background: linear-gradient(135deg, var(--teal), var(--lagoon2));
   color: #fff;
   font-family: var(--f-serif);
   font-size: 19px;
   border: 3px solid #fff;
-  box-shadow: 0 10px 24px -8px rgba(18, 21, 58, 0.6);
+  box-shadow: 0 10px 24px -8px rgba(10, 22, 49, 0.6);
   position: relative;
   z-index: 1;
 }
@@ -3411,7 +3411,7 @@ body {
   color: var(--ink);
   overflow: hidden;
   transform-style: preserve-3d;
-  box-shadow: 0 20px 40px -28px rgba(18, 21, 58, 0.4);
+  box-shadow: 0 20px 40px -28px rgba(10, 22, 49, 0.4);
   transition: box-shadow 0.4s, border-color 0.4s;
 }
 .badge:hover {
@@ -3590,7 +3590,7 @@ body {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(58, 63, 224, 0.55);
+  border: 1.5px solid rgba(34, 81, 255, 0.55);
   transition: width 0.3s, height 0.3s, margin 0.3s, background 0.3s, border-color 0.3s;
 }
 .cursor-ring.is-hot {
@@ -3651,7 +3651,7 @@ body {
     width: auto;
     transform: none !important;
     padding-left: 26px;
-    border-left: 3px dashed rgba(20, 25, 58, 0.18);
+    border-left: 3px dashed rgba(16, 26, 51, 0.18);
     margin-left: 10px;
     display: grid;
     gap: 16px;
@@ -3745,4 +3745,237 @@ body {
 
 .hero {
   overflow-x: clip;
+}
+
+/* ==========================================================================
+   v3 layer: chapter colours, micro-interactions, flood visual
+   ========================================================================== */
+:root {
+  --chapter: #2251ff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.5, 1);
+}
+::selection {
+  background: var(--chapter);
+  color: #fff;
+}
+
+/* progress bar in the chapter colour */
+.chapbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+}
+.chapbar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--chapter), color-mix(in srgb, var(--chapter) 55%, #fff));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--chapter) 70%, transparent);
+}
+
+/* chapter HUD, bottom left */
+.chaphud {
+  position: fixed;
+  left: calc(var(--rail) + 18px);
+  bottom: 18px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 243, 0.82);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -24px rgba(10, 22, 49, 0.5);
+  font-size: 13px;
+  color: var(--ink);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.chaphud.is-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+.chaphud > i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--chapter);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--chapter) 22%, transparent);
+  animation: hudpulse 2.8s ease-in-out infinite;
+}
+@keyframes hudpulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--chapter) 8%, transparent);
+  }
+}
+.chaphud__clip {
+  display: block;
+  overflow: hidden;
+  height: 1.4em;
+  line-height: 1.4em;
+}
+.chaphud__clip > span {
+  display: block;
+  white-space: nowrap;
+}
+.chaphud b {
+  font-family: var(--f-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chapter);
+  margin-right: 4px;
+}
+.chaphud__dots {
+  display: flex;
+  gap: 4px;
+}
+.chaphud__dots em {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.4s, transform 0.4s var(--ease-out);
+}
+.chaphud__dots em.is-on {
+  background: var(--c);
+  transform: scale(1.15);
+}
+
+/* cursor and rail follow the chapter */
+.cursor-dot {
+  background: var(--chapter);
+}
+.cursor-ring {
+  border-color: color-mix(in srgb, var(--chapter) 60%, transparent);
+}
+.cursor-ring.is-hot {
+  background: color-mix(in srgb, var(--chapter) 12%, transparent);
+}
+.rail__xp-fill {
+  background: var(--chapter) !important;
+  transition: background 0.6s;
+}
+
+/* buttons: step up on hover, press on click */
+.btn {
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--chapter) 80%, transparent);
+}
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
+  transition-timing-function: var(--ease-press);
+}
+.filters button {
+  transition: background 0.25s, color 0.25s, transform 0.2s var(--ease-out);
+}
+.filters button:active {
+  transform: scale(0.95);
+}
+
+/* links in running text draw their underline */
+.feature__copy p a,
+.tl__body a,
+.stop__card a,
+.mcard__ref a,
+.dd a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+}
+.feature__copy p a:hover,
+.tl__body a:hover,
+.stop__card a:hover,
+.mcard__ref a:hover,
+.dd a:hover {
+  background-size: 100% 1.5px;
+}
+
+/* cards lift */
+.mcard,
+.badge,
+.tl__body {
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+.mcard:hover,
+.badge:hover {
+  transform: translateY(-4px);
+}
+.mcard:hover {
+  box-shadow: 0 26px 50px -30px rgba(10, 22, 49, 0.45);
+}
+.badge {
+  transform-style: flat;
+}
+
+/* feature visuals: gentle zoom of the screen inside its frame */
+.viz__screen > svg,
+.viz__screen > canvas {
+  transition: transform 0.8s var(--ease-out);
+}
+.feature__visual:hover .viz__screen > svg {
+  transform: scale(1.025);
+}
+.feature__team {
+  margin: -4px 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--chapter);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+/* flood visual */
+.viz__screen--flood {
+  background: radial-gradient(120% 90% at 50% 0%, #123a7a, #060f24 70%);
+}
+.viz__hud--light {
+  color: var(--on-dark);
+}
+.pill--coral {
+  background: var(--coral);
+  color: #fff;
+}
+.viz--flood .viz__models i {
+  background: linear-gradient(90deg, #3fd7ff, var(--teal));
+}
+
+@media (max-width: 720px) {
+  .chaphud {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chaphud > i {
+    animation: none;
+  }
+  .btn,
+  .mcard,
+  .badge,
+  .viz__screen > svg {
+    transition: none !important;
+  }
+  .btn:hover,
+  .mcard:hover,
+  .badge:hover {
+    transform: none !important;
+  }
+}
+.viz--flood .viz__readout {
+  top: 45%;
+  bottom: auto;
+}
+.chaphud {
+  background: rgba(255, 250, 243, 0.95);
 }

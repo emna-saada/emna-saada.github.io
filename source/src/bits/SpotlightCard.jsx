@@ -23,8 +23,8 @@ const THEMES = {
   // Portfolio palette: cream paper and deep lagoon
   paper: {
     surface: '#ffffff',
-    border: 'rgba(20, 25, 58, 0.12)',
-    shadow: '0 1px 2px rgba(20, 25, 58, 0.05), 0 22px 40px -24px rgba(20, 25, 58, 0.25)',
+    border: 'rgba(16, 26, 51, 0.12)',
+    shadow: '0 1px 2px rgba(16, 26, 51, 0.05), 0 22px 40px -24px rgba(16, 26, 51, 0.25)',
     light: '#ff4f7b',
     fill: 0.3,
     edge: 0.8
